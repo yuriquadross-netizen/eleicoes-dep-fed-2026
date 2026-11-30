@@ -5,7 +5,7 @@ import BaseTipologia from '../components/BaseTipologia'
 import EditarPosicao from '../components/EditarPosicao'
 import Foto from '../components/Foto'
 import { baixarCsv, pctCsv } from '../csv'
-import { useCargo } from '../cargo'
+import { ehSenado, nomeDoCargo, useCargo } from '../cargo'
 import LinkC from '../components/LinkC'
 import MapaUF, { type ItemMapa } from '../components/MapaUF'
 import {
@@ -16,6 +16,7 @@ import { num, pct, useCarregar, useTitulo } from '../formato'
 import Abas from '../components/Abas'
 import Esqueleto from '../components/Esqueleto'
 import Segmentado from '../components/Segmentado'
+import { ExercicioSenado } from '../components/SenadoUF'
 
 type Ordem = 'votos' | 'pct_local' | 'pct_base'
 const COL: Record<Ordem, number> = { votos: 1, pct_local: 3, pct_base: 4 }
@@ -30,13 +31,14 @@ export default function Candidato() {
   )
   useTitulo(dados?.p.urna ?? '')
 
-  if (erro) return <p className="aviso">Candidato não encontrado entre os {cargo === 'estadual' ? 'deputados estaduais' : 'deputados federais'} ({erro}).</p>
+  if (erro) return <p className="aviso">Candidato não encontrado entre os candidatos a {nomeDoCargo(cargo)} ({erro}).</p>
   if (!dados) return <Esqueleto />
   return <Conteudo key={sq} {...dados} />
 }
 
 function Conteudo({ p, uf, topo }: { p: Perfil; uf: DadosUF; topo: Topology }) {
   const [divisao] = useDivisao()
+  const cargo = useCargo()
   const [tipo, setTipo] = useState<Tipo>(TIPOS_DIVISAO[divisao].menor)
   const [aberto, setAberto] = useState<number | null>(null)
   const [metrica, setMetrica] = useState<'votos' | 'pct_local'>('votos')
@@ -113,6 +115,7 @@ function Conteudo({ p, uf, topo }: { p: Perfil; uf: DadosUF; topo: Topology }) {
       </header>
       <EditarPosicao p={p} />
 
+      {ehSenado(cargo) && <ExercicioSenado sq={p.sq} />}
       <div className="cartoes">
         <Cartao rotulo="Votos válidos" valor={num(p.votos)} nota={`${pct(p.votos / uf.validos, 2)} dos válidos da UF`} />
         <Cartao rotulo={`Posição em ${p.uf}`} valor={`${p.pos_uf}º`} nota={`de ${num(uf.n_candidatos)} candidatos com voto`} />

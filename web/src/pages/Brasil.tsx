@@ -27,6 +27,11 @@ export default function Brasil() {
           {num(total.eleitos)} cadeiras · {num(total.validos)} votos válidos para {nomeDoCargo(cargo)}
         </h3>
         <BarraIdeo ideo={[total.d / total.validos, total.c / total.validos, total.e / total.validos]} />
+        {cargo === 'senado' && (
+          <p className="legenda-tab" style={{ margin: '0.5rem 0 0' }}>
+            Em 2026 cada eleitor votou em dois candidatos ao Senado: os votos válidos somam os dois votos, como publica o TSE.
+          </p>
+        )}
       </div>
       {Object.entries(meta.regioes).map(([sigla, r]) => (
         <div key={sigla}>

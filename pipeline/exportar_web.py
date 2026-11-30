@@ -26,7 +26,17 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from comum import CONFIG, PROCESSED, REGIOES, UF_REGIAO, WEB_PUBLIC, args_padrao, pasta_web, sufixo, ufs_de  # noqa: E402
+from comum import (  # noqa: E402
+    CONFIG, PROCESSED, REGIOES, SUCESSAO, UF_REGIAO, WEB_PUBLIC, args_padrao, pasta_web, sufixo, ufs_de,
+)
+
+
+def tabela_classes() -> pd.DataFrame:
+    """config/partidos_ideologia.csv + siglas extintas ou antigas (SUCESSAO) com o campo do sucessor."""
+    cls = pd.read_csv(CONFIG / "partidos_ideologia.csv")
+    classe = dict(zip(cls.sigla, cls.classe))
+    extra = [{"sigla": k, "classe": classe[v]} for k, v in SUCESSAO.items() if k not in classe and v in classe]
+    return pd.concat([cls[["sigla", "classe"]], pd.DataFrame(extra)], ignore_index=True)
 
 TIPOS = ["micro", "meso", "rgi", "rgint"]
 SIT_COD = {"Eleito": "E", "Suplente": "S", "Não eleito": "N", "Outros": "O"}
@@ -67,7 +77,7 @@ def ideologia(ano: int, mun: pd.DataFrame, proprias: pd.DataFrame, cand: pd.Data
     Parlamentar com posicionamento próprio: seus votos nominais saem do campo do partido e
     vão para o campo dele; os votos de legenda continuam com o partido."""
     pm = pd.read_parquet(PROCESSED / f"partido_mun_{ano}{suf}.parquet")
-    cls = pd.read_csv(CONFIG / "partidos_ideologia.csv")
+    cls = tabela_classes()
     faltam = sorted(set(pm.partido) - set(cls.sigla))
     if faltam:
         raise SystemExit(f"Partidos sem classe em config/partidos_ideologia.csv: {faltam}")
@@ -152,7 +162,7 @@ def main() -> None:
     proprias = posicoes_proprias(a.ano, cand, a.cargo)
     ideo = ideologia(a.ano, mun, proprias, cand, suf)
     ideo = ideo[ideo.uf.isin(ufs)]
-    cls = pd.read_csv(CONFIG / "partidos_ideologia.csv")
+    cls = tabela_classes()
     classe_partido = dict(zip(cls.sigla, cls.classe))
     propria_classe = dict(zip(proprias.sq_candidato, proprias.classe))
     # observação (texto) ou "" quando marcado sem observação; ausente = segue o partido

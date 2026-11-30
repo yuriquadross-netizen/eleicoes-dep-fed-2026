@@ -1,4 +1,4 @@
-import type { Cargo } from './cargo'
+import { anoDe, type Cargo } from './cargo'
 import type { Topology } from 'topojson-specification'
 
 // Camada de dados: tipos dos JSON gerados por pipeline/exportar_web.py e leitura com cache.
@@ -117,7 +117,7 @@ export const ANO = 2026
 
 /** Pasta dos JSON de cada cargo (pipeline/comum.py, pasta_web). */
 export function pastaDados(cargo: Cargo): string {
-  return cargo === 'federal' ? String(ANO) : `${ANO}e`
+  return { federal: String(ANO), estadual: `${ANO}e`, senado: `${ANO}s`, senado2022: `${anoDe(cargo)}s` }[cargo]
 }
 
 /** Perfis agrupados em arquivos por sq % GRUPOS (mesmo número de pipeline/exportar_web.py). */
@@ -147,7 +147,7 @@ export function versaoDe(base: string): Promise<string> {
 }
 const getV = <T,>(base: string, rel: string) => versaoDe(base).then((v) => get<T>(`${base}/${rel}?v=${v}`))
 
-/** Dados do cargo: federal em data/2026/, estadual em data/2026e/. */
+/** Dados do cargo: federal em data/2026/, estadual em data/2026e/, Senado em data/2026s/ e data/2022s/. */
 export function apiDe(cargo: Cargo = 'federal') {
   const base = `data/${pastaDados(cargo)}`
   return {

@@ -35,6 +35,10 @@ CARGO_DEP_FEDERAL = 6
 CARGOS = {"federal": [6], "estadual": [7, 8], "senado": [5]}  # 8 = Deputado Distrital (DF)
 CARGOS_SUPLENTE_SENADO = {9: 1, 10: 2}  # consulta_cand: 1º e 2º suplentes da chapa de senador
 SENADO_API = "https://legis.senado.leg.br/dadosabertos"
+# partidos de 2022 extintos por fusão ou incorporação → sigla atual; e grafias antigas do TSE.
+# Usado para dar campo ideológico aos candidatos de 2022 (o campo é o do sucessor) e no Senado.
+SUCESSAO = {"PSC": "PODE", "PTB": "PRD", "PATRIOTA": "PRD", "PROS": "SOLIDARIEDADE", "PMN": "MOBILIZA",
+            "PMB": "DEMOCRATA", "PTC": "AGIR", "PC do B": "PCDOB", "PCdoB": "PCDOB"}
 
 
 def sufixo(cargo: str) -> str:

@@ -9,11 +9,12 @@ import MapaUF, { type ItemMapa } from '../components/MapaUF'
 import { apiDe, geo, NOME_TIPO, NOME_UF, TIPO_BASE, type DadosUF, type Meta, type Tipo, type TipoBase } from '../dados'
 import { TIPOS_DIVISAO, useDivisao } from '../divisao'
 import { num, pct, useCarregar, useTitulo } from '../formato'
-import { useCargo } from '../cargo'
+import { ehSenado, nomeDoCargo, useCargo } from '../cargo'
 import LinkC, { useNavegarC } from '../components/LinkC'
 import Abas from '../components/Abas'
 import Esqueleto from '../components/Esqueleto'
 import Segmentado from '../components/Segmentado'
+import { SenadoresDaUF } from '../components/SenadoUF'
 
 const METRICAS = [
   { k: -1, rotulo: 'Campo predominante' },
@@ -76,13 +77,14 @@ export default function UF() {
     () => Promise.all([apiDe(cargo).uf(sigla), geo(sigla), apiDe(cargo).meta()]).then(([u, t, m]) => ({ u, t, m })),
     [sigla, cargo],
   )
-  if (erro) return <p className="aviso">{cargo === 'estadual' ? `Ainda não há dados de deputados estaduais para ${NOME_UF[sigla] ?? sigla}.` : `UF não encontrada (${erro}).`}</p>
+  if (erro) return <p className="aviso">{cargo === 'estadual' ? `Ainda não há dados de deputados estaduais para ${NOME_UF[sigla] ?? sigla}.` : `Não há dados de ${nomeDoCargo(cargo)} para ${NOME_UF[sigla] ?? sigla} (${erro}).`}</p>
   if (!d) return <Esqueleto />
   return <Conteudo u={d.u} topo={d.t} meta={d.m} />
 }
 
 function Conteudo({ u, topo, meta }: { u: DadosUF; topo: Topology; meta: Meta }) {
   const [divisao, setDivisao] = useDivisao()
+  const cargo = useCargo()
   const [nivel, setNivel] = useState<'maior' | 'menor'>('menor')
   const [metrica, setMetrica] = useState<Metrica>(-1)
   const navegar = useNavegarC()
@@ -139,6 +141,7 @@ function Conteudo({ u, topo, meta }: { u: DadosUF; topo: Topology; meta: Meta })
           <strong>{num(Object.keys(u.municipios).length)}</strong>
         </div>
       </div>
+      {ehSenado(cargo) && <SenadoresDaUF uf={u.uf} />}
       <div className="bloco">
         <h3>Votos por campo ideológico</h3>
         <BarraIdeo ideo={u.ideo} />

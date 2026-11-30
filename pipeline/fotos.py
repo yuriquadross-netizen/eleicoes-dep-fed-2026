@@ -38,8 +38,9 @@ def main() -> None:
             nomes = set(z.namelist())
             n = 0
             for sq in eleitos[eleitos.uf == uf].sq_candidato:
-                arq = f"F{uf}{sq}_div.jpg"
-                if arq not in nomes:
+                # o TSE usa .jpg na maioria dos arquivos, mas às vezes .jpeg
+                arq = next((f"F{uf}{sq}_div.{ext}" for ext in ("jpg", "jpeg", "png") if f"F{uf}{sq}_div.{ext}" in nomes), None)
+                if arq is None:
                     faltam.append((uf, sq))
                     continue
                 img = Image.open(io.BytesIO(z.read(arq))).convert("RGB")

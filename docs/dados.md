@@ -90,3 +90,5 @@ ano,sq_candidato,nome_urna,uf,partido,classe,observacao
 
 **Validação (13/11/2026).** 81 cadeiras, 3 por UF. Suplentes em exercício: MA (Ana Paula Lobato, de Flávio Dino, renúncia) e PI (Jussara Lima, de Wellington Dias, afastamento). Previstos: AM, MG e PR (titulares eleitos governador). Sem partido: RJ (Romário).
 
+**Senado no app (Etapa 14).** `exportar_web.py --cargo senado --ano 2026` grava `web/public/data/2026s/`; `--ano 2022` grava `data/2022s/`. Mesma estrutura dos deputados (perfis, UFs, regiões, busca), sem tipologia (D29). Em 2022, os partidos extintos por fusão recebem o campo do sucessor (`SUCESSAO` em `pipeline/comum.py`, D30). Fotos: `fotos.py --cargo senado --ano 2026|2022`. Marcações de posicionamento de senadores vão para `config/candidatos_ideologia.csv` com `cargo = senado` e o ano da disputa.
+

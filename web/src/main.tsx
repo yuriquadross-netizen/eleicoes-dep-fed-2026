@@ -49,6 +49,23 @@ function Paginas() {
           <Route path="/estadual/r/:tipo/:id" element={<Regiao />} />
           <Route path="/estadual/metodo" element={<Metodo />} />
           <Route path="/estadual/edicao" element={<Edicao />} />
+          {/* Senado: disputa de 2026 em /senado, disputa de 2022 em /senado/2022 */}
+          <Route path="/senado" element={<Busca />} />
+          <Route path="/senado/buscar" element={<Busca />} />
+          <Route path="/senado/candidato/:sq" element={<Candidato />} />
+          <Route path="/senado/brasil" element={<Brasil />} />
+          <Route path="/senado/uf/:uf" element={<UF />} />
+          <Route path="/senado/r/:tipo/:id" element={<Regiao />} />
+          <Route path="/senado/metodo" element={<Metodo />} />
+          <Route path="/senado/edicao" element={<Edicao />} />
+          <Route path="/senado/2022" element={<Busca />} />
+          <Route path="/senado/2022/buscar" element={<Busca />} />
+          <Route path="/senado/2022/candidato/:sq" element={<Candidato />} />
+          <Route path="/senado/2022/brasil" element={<Brasil />} />
+          <Route path="/senado/2022/uf/:uf" element={<UF />} />
+          <Route path="/senado/2022/r/:tipo/:id" element={<Regiao />} />
+          <Route path="/senado/2022/metodo" element={<Metodo />} />
+          <Route path="/senado/2022/edicao" element={<Edicao />} />
           <Route
             path="*"
             element={

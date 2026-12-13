@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { apiDe, NOME_SIT, NOME_UF, normalizar, type LinhaBusca } from '../dados'
 import { num, useCarregar, useTitulo } from '../formato'
-import { useCargo } from '../cargo'
-import LinkC from '../components/LinkC'
+import { anoDe, ehSenado, rota, useCargo, type Cargo } from '../cargo'
 import Esqueleto from '../components/Esqueleto'
 
 const LIMITE = 200
@@ -11,7 +10,17 @@ const LIMITE = 200
 export default function Busca() {
   const cargo = useCargo()
   useTitulo('')
-  const [linhas, erro] = useCarregar(() => apiDe(cargo).busca(), [cargo])
+  // no Senado, a busca cobre as duas disputas (2026 e 2022), com o ano em coluna própria
+  const senado = ehSenado(cargo)
+  const [linhas, erro] = useCarregar<{ l: LinhaBusca; c: Cargo }[]>(
+    () =>
+      senado
+        ? Promise.all((['senado', 'senado2022'] as Cargo[]).map((c) => apiDe(c).busca().then((ls) => ls.map((l) => ({ l, c }))))).then(
+            (partes) => partes.flat().sort((a, b) => b.l[6] - a.l[6]),
+          )
+        : apiDe(cargo).busca().then((ls) => ls.map((l) => ({ l, c: cargo }))),
+    [senado ? 'senado' : cargo],
+  )
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
   const uf = params.get('uf') ?? ''
@@ -27,10 +36,10 @@ export default function Busca() {
   }
 
   const indice = useMemo(
-    () => (linhas ?? []).map((l) => ({ l, chave: normalizar(`${l[1]} ${l[2]} ${l[3]}`) })),
+    () => (linhas ?? []).map(({ l, c }) => ({ l, c, chave: normalizar(`${l[1]} ${l[2]} ${l[3]}`) })),
     [linhas],
   )
-  const partidos = useMemo(() => [...new Set((linhas ?? []).map((l) => l[3]))].sort(), [linhas])
+  const partidos = useMemo(() => [...new Set((linhas ?? []).map(({ l }) => l[3]))].sort(), [linhas])
 
   const resultado = useMemo(() => {
     const termos = normalizar(q).split(/\s+/).filter(Boolean)
@@ -41,7 +50,7 @@ export default function Busca() {
         if (partido && l[3] !== partido) return false
         return termos.every((t) => chave.includes(t))
       })
-      .map((x) => x.l)
+      .map(({ l, c }) => ({ l, c }))
   }, [indice, q, uf, partido, todos])
 
   if (erro) return <p className="aviso">Não foi possível carregar os dados ({erro}).</p>
@@ -94,19 +103,21 @@ export default function Busca() {
                 <th>Candidato</th>
                 <th>Partido</th>
                 <th>UF</th>
+                {senado && <th>Disputa</th>}
                 <th>Situação</th>
                 <th className="n">Votos</th>
               </tr>
             </thead>
             <tbody>
-              {resultado.slice(0, LIMITE).map((l: LinhaBusca) => (
-                <tr key={l[0]}>
+              {resultado.slice(0, LIMITE).map(({ l, c }) => (
+                <tr key={`${c}${l[0]}`}>
                   <td>
-                    <LinkC to={`/candidato/${l[0]}`}>{l[1]}</LinkC>
+                    <Link to={rota(c, `/candidato/${l[0]}`)}>{l[1]}</Link>
                     <small>{l[2]}</small>
                   </td>
                   <td>{l[3]}</td>
                   <td>{l[4]}</td>
+                  {senado && <td className="n">{anoDe(c)}</td>}
                   <td>
                     <span className={`sit sit-${l[5]}`}>{NOME_SIT[l[5]]}</span>
                   </td>

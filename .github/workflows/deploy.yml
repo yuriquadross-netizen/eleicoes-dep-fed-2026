@@ -30,6 +30,8 @@ jobs:
         run: python pipeline/exportar_web.py --ano 2026 --uf BR
       - name: Exportar JSON dos deputados estaduais (Fase 2; Etapa 8 = só MG, Etapa 9 = BR)
         run: python pipeline/exportar_web.py --ano 2026 --cargo estadual --uf MG
+      - name: Exportar JSON do Senado (disputas de 2026 e 2022)
+        run: python pipeline/exportar_web.py --ano 2026 --cargo senado && python pipeline/exportar_web.py --ano 2022 --cargo senado
       - uses: actions/setup-node@v4
         with:
           node-version: 22

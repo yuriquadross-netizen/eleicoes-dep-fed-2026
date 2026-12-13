@@ -1,8 +1,8 @@
 // Edição do posicionamento ideológico direto pelo app.
 // Grava config/candidatos_ideologia.csv no repositório via API do GitHub, com a chave de acesso
 // (token) do dono, guardada só neste navegador. O commit em `main` dispara a republicação do site.
-import type { Cargo } from './cargo'
-import { ANO, pastaDados, type Classe, type Perfil } from './dados'
+import { anoDe, ehSenado, type Cargo } from './cargo'
+import { pastaDados, type Classe, type Perfil } from './dados'
 
 export const REPO = 'yuriquadross-netizen/eleicoes-dep-fed-2026'
 const ARQUIVO = 'config/candidatos_ideologia.csv'
@@ -125,9 +125,10 @@ export async function gravarPosicao(
       .slice(1)
       .map((l) => (l.length < CABECALHO.length ? [...l, ...Array(CABECALHO.length - l.length).fill('')] : l))
       .map((l) => (l[7] ? l : [...l.slice(0, 7), 'federal'])) // linha sem cargo = federal
-      .filter((l) => !(l[0] === String(ANO) && l[1] === String(p.sq)))
+      .filter((l) => !(l[0] === String(anoDe(cargo)) && l[1] === String(p.sq)))
     if (classe) {
-      corpo.push([String(ANO), String(p.sq), p.urna, p.uf, p.partido, classe, observacao.trim(), cargo])
+      // no CSV, as duas disputas do Senado são o cargo "senado"; o ano as distingue
+      corpo.push([String(anoDe(cargo)), String(p.sq), p.urna, p.uf, p.partido, classe, observacao.trim(), ehSenado(cargo) ? 'senado' : cargo])
     }
     const texto = escreverCsv([CABECALHO, ...corpo])
     const mensagem = classe

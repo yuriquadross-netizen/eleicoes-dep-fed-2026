@@ -26,16 +26,13 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 from baixar import baixar  # noqa: E402
 from comum import (  # noqa: E402
-    CARGOS_SUPLENTE_SENADO, CONFIG, PROCESSED, RAW, RAW_TSE, SENADO_API, TSE_BASE, UFS, normalizar,
+    CARGOS_SUPLENTE_SENADO, CONFIG, PROCESSED, RAW, RAW_TSE, SENADO_API, SUCESSAO, TSE_BASE, UFS, normalizar,
 )
 
 RAW_SENADO = RAW / "senado"
 FIM_TURMA_2022 = "2031-01-31"
 # siglas da API do Senado que diferem das do TSE (config/partidos_ideologia.csv usa as do TSE)
-# partidos de 2022 extintos por fusão ou incorporação → sigla atual (para o partido do suplente de 2022)
-SUCESSAO = {"PSC": "PODE", "PTB": "PRD", "PATRIOTA": "PRD", "PROS": "SOLIDARIEDADE", "PMN": "MOBILIZA",
-            "PMB": "DEMOCRATA", "PTC": "AGIR"}
-SIGLA_TSE = {"PODEMOS": "PODE", "PC DO B": "PCdoB", "PCDOB": "PCdoB", "UNIAO": "UNIÃO", "SD": "SOLIDARIEDADE"}
+SIGLA_TSE = {"PODEMOS": "PODE", "PC DO B": "PCDOB", "PCDOB": "PCDOB", "UNIAO": "UNIÃO", "SD": "SOLIDARIEDADE"}
 
 
 def api(caminho: str, forcar: bool) -> dict:

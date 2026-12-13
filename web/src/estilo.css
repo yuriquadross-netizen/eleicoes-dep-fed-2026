@@ -153,6 +153,10 @@ input[type='search']:focus, input[type='text']:focus, input[type='password']:foc
   box-shadow: 0 1px 3px rgba(28, 42, 58, 0.16), 0 0 0 0.5px rgba(28, 42, 58, 0.06);
 }
 .seletor-cargo button { padding: 0.25rem 0.75rem; font-size: 0.82rem; }
+.seletor-disputa { margin-left: calc(-1 * var(--e2)); }
+.seletor-disputa button { padding: 0.25rem 0.6rem; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.seletor-cargo:has(+ .seletor-disputa) { margin-right: 0; }
+.seletor-disputa { margin-right: auto; }
 
 /* abas: traço que desliza (Abas.tsx) */
 .abas { position: relative; display: flex; gap: var(--e1); border-bottom: 1px solid var(--linha); margin: var(--e4) 0 var(--e3); overflow-x: auto; scrollbar-width: none; }
@@ -457,3 +461,7 @@ a.card-uf:active { transform: scale(0.985); box-shadow: var(--sombra-1); transit
   .tooltip { background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--tinta); }
   .segmentado-pilula { box-shadow: 0 0 0 1.5px var(--tinta); }
 }
+
+/* Senado: aviso de exercício no perfil */
+.aviso-exercicio { margin: calc(-1 * var(--e2)) 0 var(--e5); padding: var(--e2) var(--e3); background: var(--hover); border-radius: var(--raio); box-shadow: inset 3px 0 0 var(--destaque); font-size: 0.9rem; color: var(--tinta-2); }
+.aviso-exercicio b { color: var(--tinta); }

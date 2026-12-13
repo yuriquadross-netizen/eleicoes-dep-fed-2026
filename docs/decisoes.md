@@ -34,4 +34,7 @@ Formato: data · decisão · por quê · quem decidiu. Mudanças de rumo entram 
 | 2026-11-13 | `motion` usada só pela função `animate` | Orçamento de 40 KB comprimidos (16.4): a camada de React custava +43 KB; a função, +25 KB | Claude |
 | 2026-11-13 | Cor da barra de título do app (theme-color) passa de azul-escuro para o tom de papel | Com o cabeçalho translúcido, a barra de título e o conteúdo viram uma superfície só | Claude, reversível em uma linha |
 | 2026-11-13 | Ambiente de nuvem próprio do repositório (`eleicoes-dep-fed-2026`), com TSE, IBGE, Senado e o endereço do app publicado | A API do Senado e o GitHub Pages eram bloqueados no ambiente Default | Yuri (aprovou o pedido) |
+| 2026-11-29 | **Etapa 14 concluída**: Senado como terceiro cargo, com as disputas de 2026 e 2022 | Autorização do Yuri | Yuri |
+| 2026-11-29 | Sem tipologia de Ames para senadores (D29) | Disputa majoritária com 1 ou 2 eleitos por UF: sem mediana de referência | Claude, a validar com o Yuri |
+| 2026-11-29 | Partidos extintos de 2022 com o campo do sucessor (D30) | Aplica a classificação atual sem criar campos novos | Claude, **o Yuri revisa** |
 

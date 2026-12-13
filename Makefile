@@ -38,3 +38,6 @@ senado:           ## composição do Senado em 2027 (TSE + API do Senado) → da
 	$(PY) pipeline/baixar.py --ano 2022 && $(PY) pipeline/baixar.py --ano 2026
 	$(PY) pipeline/tabelas.py --ano 2022 --cargo senado && $(PY) pipeline/tabelas.py --ano 2026 --cargo senado
 	$(PY) pipeline/senado.py
+	$(PY) pipeline/exportar_web.py --ano 2026 --cargo senado && $(PY) pipeline/exportar_web.py --ano 2022 --cargo senado
+	$(PY) pipeline/fotos.py --ano 2026 --cargo senado && $(PY) pipeline/fotos.py --ano 2022 --cargo senado
+

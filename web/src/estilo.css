@@ -23,7 +23,7 @@
   --trilho: rgba(28, 42, 58, 0.07);
 
   /* tipo */
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --serif: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
 
   /* espaço: escala de 4 px, em rem para acompanhar o tamanho de texto do usuário */
